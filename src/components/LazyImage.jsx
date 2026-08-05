@@ -1,13 +1,25 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled, { css, keyframes } from 'styled-components';
 
 export default function LazyImage({ src, alt, className, objectPosition = '50% 50%' }) {
+  const imgRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
+
+  // Se a imagem já veio do cache do navegador, ela pode terminar de carregar
+  // antes do React grudar o listener de onLoad — nesse caso o evento nunca
+  // dispara e ela fica escondida atrás do shimmer pra sempre. Checar
+  // `.complete` no mount cobre esse caso.
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setLoaded(true);
+    }
+  }, [src]);
 
   return (
     <Wrap className={className}>
       <Shimmer $loaded={loaded} />
       <Img
+        ref={imgRef}
         src={src}
         alt={alt}
         loading="lazy"
@@ -15,6 +27,7 @@ export default function LazyImage({ src, alt, className, objectPosition = '50% 5
         $loaded={loaded}
         $objectPosition={objectPosition}
         onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
       />
     </Wrap>
   );

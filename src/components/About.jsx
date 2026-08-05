@@ -111,9 +111,14 @@ const Body = styled.p`
 const Lineup = styled.div`
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 22px 18px;
   padding-top: 24px;
   border-top: 1px solid var(--hairline);
+
+  @media (min-width: 860px) {
+    justify-content: flex-start;
+  }
 `;
 
 const Member = styled.div`

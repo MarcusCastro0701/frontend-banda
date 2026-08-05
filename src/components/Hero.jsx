@@ -29,9 +29,9 @@ export default function Hero() {
       <Vignette />
 
       <Content>
-        <Mark $ready={ready}>
+        {/* <Mark $ready={ready}>
           <StyledPick />
-        </Mark>
+        </Mark> */}
 
         <Name $ready={ready}>{band.name}</Name>
 
