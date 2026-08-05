@@ -1,3 +1,6 @@
+# Imagens originais brutas (não otimizadas) — versões processadas vivem em src/assets/images e public/social
+/assets/
+
 # Logs
 logs
 *.log

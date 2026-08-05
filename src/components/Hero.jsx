@@ -1,0 +1,225 @@
+import { useEffect, useState } from 'react';
+import styled, { css, keyframes } from 'styled-components';
+import Pick from './Pick.jsx';
+import { ChevronDownIcon } from './Icons.jsx';
+import useParallax from '../hooks/useParallax.js';
+import { band, hero } from '../content/site.js';
+
+// Recriação em SVG/CSS do logo (palheta + brilho dourado no wordmark) descrito
+// no briefing. Se um arquivo de logo definitivo existir, este lockup pode ser
+// trocado por uma <img> sem alterar o resto do Hero.
+export default function Hero() {
+  const [ready, setReady] = useState(false);
+  const parallaxRef = useParallax(0.08);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  return (
+    <Section id="topo">
+      <BgWrap ref={parallaxRef} $ready={ready}>
+        <picture>
+          <source media="(min-width: 768px)" srcSet={hero.bgDesktop} />
+          <BgImg src={hero.bgMobile} alt="" loading="eager" fetchpriority="high" />
+        </picture>
+      </BgWrap>
+      <Overlay />
+      <Vignette />
+
+      <Content>
+        <Mark $ready={ready}>
+          <StyledPick />
+        </Mark>
+
+        <Name $ready={ready}>{band.name}</Name>
+
+        <Tagline $ready={ready}>Rock de Lavras, MG</Tagline>
+      </Content>
+
+      <ScrollCue href="#sobre" $ready={ready} aria-label="Rolar para a próxima seção">
+        <ChevronDownIcon />
+      </ScrollCue>
+    </Section>
+  );
+}
+
+const glowIn = keyframes`
+  from { opacity: 0; transform: scale(0.88); filter: drop-shadow(0 0 0 rgba(150, 137, 109, 0)); }
+  to   { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 22px rgba(150, 137, 109, 0.45)); }
+`;
+
+const ember = keyframes`
+  0%, 100% { filter: drop-shadow(0 0 18px rgba(150, 137, 109, 0.35)); }
+  50%      { filter: drop-shadow(0 0 28px rgba(150, 137, 109, 0.55)); }
+`;
+
+const fadeUp = keyframes`
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+`;
+
+const reduceMotion = css`
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    animation: none;
+  }
+`;
+
+const Section = styled.section`
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--black);
+`;
+
+const kenBurns = keyframes`
+  from { transform: scale(1); }
+  to   { transform: scale(1.03); }
+`;
+
+const BgWrap = styled.div`
+  position: absolute;
+  inset: -6% 0;
+  height: 112%;
+  overflow: hidden;
+  opacity: ${({ $ready }) => ($ready ? 1 : 0)};
+  transition: opacity 1.2s ease;
+  will-change: transform;
+`;
+
+const BgImg = styled.img`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 0%;
+  animation: ${kenBurns} 24s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const Overlay = styled.div`
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.9));
+`;
+
+const Vignette = styled.div`
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 38%, rgba(150, 137, 109, 0.14), transparent 70%);
+`;
+
+const Content = styled.div`
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+`;
+
+const Mark = styled.div`
+  opacity: 0;
+  ${({ $ready }) =>
+    $ready &&
+    css`
+      animation: ${glowIn} 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+        ${ember} 4.5s ease-in-out 1.2s infinite;
+    `}
+  ${reduceMotion}
+`;
+
+const StyledPick = styled(Pick)`
+  width: 64px;
+  height: 64px;
+  color: var(--accent);
+  margin-bottom: 28px;
+
+  @media (min-width: 480px) {
+    width: 76px;
+    height: 76px;
+  }
+`;
+
+const Name = styled.h1`
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 13vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  text-shadow: 0 0 34px rgba(150, 137, 109, 0.35);
+  margin-bottom: 20px;
+  opacity: 0;
+  ${({ $ready }) => $ready && css`animation: ${fadeUp} 0.8s ease 180ms forwards;`}
+  ${reduceMotion}
+`;
+
+const Tagline = styled.p`
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: clamp(0.8rem, 2.4vw, 1rem);
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  opacity: 0;
+  ${({ $ready }) => $ready && css`animation: ${fadeUp} 0.8s ease 360ms forwards;`}
+  ${reduceMotion}
+`;
+
+const blink = keyframes`
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+`;
+
+const ScrollCue = styled.a`
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--text-secondary);
+  opacity: 0;
+  ${({ $ready }) => $ready && css`animation: ${fadeUp} 0.8s ease 700ms forwards;`}
+  transition: color 0.2s ease;
+
+  svg {
+    width: 22px;
+    height: 22px;
+    animation: ${blink} 2.4s ease-in-out infinite;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--accent);
+    }
+    &:hover svg {
+      animation-play-state: paused;
+      opacity: 1;
+    }
+  }
+
+  ${reduceMotion}
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      animation: none;
+      opacity: 0.7;
+    }
+  }
+`;
