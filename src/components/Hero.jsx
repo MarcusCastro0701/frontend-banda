@@ -185,29 +185,35 @@ const blink = keyframes`
 
 const ScrollCue = styled.a`
   position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  color: var(--text-secondary);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-hairline);
+  background: rgba(150, 137, 109, 0.08);
+  color: var(--accent);
   opacity: 0;
   ${({ $ready }) => $ready && css`animation: ${fadeUp} 0.8s ease 700ms forwards;`}
-  transition: color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
 
   svg {
-    width: 22px;
-    height: 22px;
-    animation: ${blink} 2.4s ease-in-out infinite;
+    width: 24px;
+    height: 24px;
+    animation: ${blink} 2.2s ease-in-out infinite;
   }
 
   @media (hover: hover) {
     &:hover {
-      color: var(--accent);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--black);
     }
     &:hover svg {
       animation-play-state: paused;
@@ -219,7 +225,7 @@ const ScrollCue = styled.a`
   @media (prefers-reduced-motion: reduce) {
     svg {
       animation: none;
-      opacity: 0.7;
+      opacity: 0.85;
     }
   }
 `;

@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import styled, { css } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 import LazyImage from './LazyImage.jsx';
 import { ArrowIcon, InstagramIcon } from './Icons.jsx';
 import cornerCut from '../styles/cornerCut.js';
 import useInView from '../hooks/useInView.js';
 
 const STEP_MS = 2700;
-const RESUME_DELAY_MS = 2600;
+const RESUME_DELAY_MS = 1300;
 const HOVER_QUERY = '(hover: hover) and (pointer: fine)';
 
 export default function PhotoCarousel({ photos }) {
@@ -203,6 +203,9 @@ export default function PhotoCarousel({ photos }) {
                   {photo.handle}
                 </Handle>
               </Overlay>
+              <ProgressTrack>
+                <ProgressFill $running={active && !paused && inView} />
+              </ProgressTrack>
             </Slide>
           );
         })}
@@ -297,6 +300,37 @@ const Overlay = styled.div`
   opacity: ${({ $active }) => ($active ? 1 : 0)};
   transform: translateY(${({ $active }) => ($active ? '0' : '8px')});
   transition: opacity 0.35s ease, transform 0.35s ease;
+`;
+
+const fillBar = keyframes`
+  from { width: 0%; }
+  to   { width: 100%; }
+`;
+
+const ProgressTrack = styled.div`
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+`;
+
+const ProgressFill = styled.div`
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+
+  ${({ $running }) =>
+    $running &&
+    css`
+      animation: ${fillBar} ${STEP_MS}ms linear forwards;
+    `}
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    width: ${({ $running }) => ($running ? '100%' : '0%')};
+  }
 `;
 
 const MemberName = styled.span`
