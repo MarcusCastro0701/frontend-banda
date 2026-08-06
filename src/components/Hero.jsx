@@ -69,7 +69,7 @@ const reduceMotion = css`
 
 const Section = styled.section`
   position: relative;
-  min-height: 100dvh;
+  min-height: 100svh;
   width: 100%;
   display: flex;
   flex-direction: column;

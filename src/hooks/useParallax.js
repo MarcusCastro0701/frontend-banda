@@ -10,6 +10,12 @@ export default function useParallax(factor = 0.15) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return;
 
+    // Em touch, o redimensionamento da barra de endereço do navegador durante
+    // o scroll já mexe com o layout — recalcular o parallax nesse meio tempo
+    // só soma instabilidade. É um enfeite de desktop, então só roda lá.
+    const isTouch = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (isTouch) return;
+
     let ticking = false;
 
     const update = () => {
