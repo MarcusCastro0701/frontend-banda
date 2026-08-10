@@ -35,7 +35,7 @@ export default function Hero() {
 
         <Name $ready={ready}>{band.name}</Name>
 
-        <Tagline $ready={ready}>Rock sem prazo de validade, de Minas Gerais</Tagline>
+        <Tagline $ready={ready}>Rock sem prazo de validade</Tagline>
       </Content>
 
       <ScrollCue href="#sobre" $ready={ready} aria-label="Rolar para a próxima seção">
