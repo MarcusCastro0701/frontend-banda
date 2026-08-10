@@ -1,15 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled, { css } from 'styled-components';
 import Pick from './Pick.jsx';
+import cornerCut from '../styles/cornerCut.js';
+import { ChevronDownIcon } from './Icons.jsx';
 
-const NAV_ITEMS = [
+const MENU_ITEMS = [
+  { label: 'Início', href: '#topo' },
   { label: 'Sobre', href: '#sobre' },
-  { label: 'Produções', href: '#galeria' },
-  { label: 'Links & Contato', href: '#links' },
+  { label: 'Produções profissionais', href: '#producoes' },
+  { label: 'Quem somos', href: '#quem-somos' },
+  { label: 'Repertório', href: '#repertorio' },
+  { label: 'Entre em contato', href: '#links' },
 ];
+
+const HOVER_QUERY = '(hover: hover) and (pointer: fine)';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  // true só quando o dropdown foi aberto por clique — nesse caso ele fica
+  // fixo e ignora mouseleave. Hover sozinho nunca "prende" o menu aberto.
+  const pinnedRef = useRef(false);
 
   useEffect(() => {
     let ticking = false;
@@ -26,6 +38,51 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Clique fora ou Esc sempre fecha e derruba o "pin", mesmo se o mouse
+  // ainda estiver em cima do trigger.
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e) => {
+      if (!dropdownRef.current?.contains(e.target)) {
+        pinnedRef.current = false;
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        pinnedRef.current = false;
+        setOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  const handleTriggerClick = () => {
+    const next = !pinnedRef.current;
+    pinnedRef.current = next;
+    setOpen(next);
+  };
+
+  const handleMouseEnter = () => {
+    if (!window.matchMedia(HOVER_QUERY).matches) return;
+    setOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    if (!window.matchMedia(HOVER_QUERY).matches) return;
+    if (!pinnedRef.current) setOpen(false);
+  };
+
+  const handleMenuLinkClick = () => {
+    pinnedRef.current = false;
+    setOpen(false);
+  };
+
   return (
     <Root $scrolled={scrolled}>
       <Bar>
@@ -34,11 +91,27 @@ export default function Header() {
         </Brand>
 
         <Nav>
-          {NAV_ITEMS.map(({ label, href }) => (
-            <NavLink key={href} href={href}>
-              {label}
-            </NavLink>
-          ))}
+          <NavLink href="#links">Links & Contato</NavLink>
+
+          <Dropdown ref={dropdownRef} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+            <Trigger
+              type="button"
+              onClick={handleTriggerClick}
+              aria-expanded={open}
+              aria-haspopup="true"
+            >
+              Navegue no site
+              <StyledChevron $open={open} />
+            </Trigger>
+
+            <Menu $open={open}>
+              {MENU_ITEMS.map(({ label, href }) => (
+                <MenuLink key={href} href={href} onClick={handleMenuLinkClick}>
+                  {label}
+                </MenuLink>
+              ))}
+            </Menu>
+          </Dropdown>
         </Nav>
       </Bar>
     </Root>
@@ -111,6 +184,74 @@ const NavLink = styled.a`
   transition: color 0.2s ease;
 
   &:hover {
+    color: var(--accent);
+  }
+`;
+
+const Dropdown = styled.div`
+  position: relative;
+`;
+
+const Trigger = styled.button`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--accent);
+  }
+`;
+
+const StyledChevron = styled(ChevronDownIcon)`
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+  transform: rotate(${({ $open }) => ($open ? '180deg' : '0deg')});
+`;
+
+const Menu = styled.div`
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  min-width: 208px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--hairline);
+  clip-path: ${cornerCut};
+  opacity: ${({ $open }) => ($open ? 1 : 0)};
+  visibility: ${({ $open }) => ($open ? 'visible' : 'hidden')};
+  pointer-events: ${({ $open }) => ($open ? 'auto' : 'none')};
+  transform: translateY(${({ $open }) => ($open ? '0' : '-6px')});
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 0.2s ease, visibility 0.2s;
+    transform: none;
+  }
+`;
+
+const MenuLink = styled.a`
+  display: block;
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--accent-soft);
     color: var(--accent);
   }
 `;

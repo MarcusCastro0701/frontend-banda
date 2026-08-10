@@ -16,6 +16,17 @@ import guitarrista2AoVivo from '../assets/images/guitarrista2_ao_vivo_luz_solar.
 import baixistaAoVivo from '../assets/images/baixista_ao_vivo_luz_palco.jpg';
 import bateristaAoVivo from '../assets/images/baterista_ao_vivo_palco.jpg';
 
+import legiaoLogo from '../assets/images/logos/legiao.jpg';
+import baraoLogo from '../assets/images/logos/barao.jpg';
+import capitalInicialLogo from '../assets/images/logos/capital-inicial.png';
+import paralamasLogo from '../assets/images/logos/paralamas.jpg';
+import jotaQuestLogo from '../assets/images/logos/jota-quest.png';
+import lsJackLogo from '../assets/images/logos/lsjack.jpg';
+import bonJoviLogo from '../assets/images/logos/bon-jovi.png';
+import whitesnakeLogo from '../assets/images/logos/whitesnake.png';
+import policeLogo from '../assets/images/logos/the-police.png';
+import rodStewartLogo from '../assets/images/logos/rod.jpg';
+
 // Conteúdo real da banda. Onde estiver marcado "PLACEHOLDER", troque pelo dado
 // definitivo (link de vídeo etc.) — o layout já está pronto para receber.
 
@@ -74,6 +85,42 @@ export const lineup = [
     objectPosition: 'center 12%',
   },
 ];
+
+// Ordem é proposital, não alfabética: no carrossel (desktop) Legião Urbana é
+// a 5ª da lista; na composição livre (mobile) ela abre a lista. Nos dois
+// casos o resto alterna fundo escuro/claro pra nunca ter duas logos de fundo
+// branco lado a lado (Paralamas conta como "escura" aqui — a arte é dominada
+// pela foto vermelha/barra preta, a borda branca é só um friso).
+export const repertoire = {
+  eyebrow: 'Repertório',
+  title: 'Um pouco do que passa pelo nosso setlist.',
+  tagline:
+    'Do rock nacional aos flashbacks que atravessaram décadas — alguns dos nomes que você vai ouvir no show.',
+  bands: [
+    { name: 'Barão Vermelho', logo: baraoLogo },
+    { name: 'Jota Quest', logo: jotaQuestLogo },
+    { name: 'Capital Inicial', logo: capitalInicialLogo },
+    { name: 'Bon Jovi', logo: bonJoviLogo },
+    { name: 'Legião Urbana', logo: legiaoLogo },
+    { name: 'Whitesnake', logo: whitesnakeLogo },
+    { name: 'LS Jack', logo: lsJackLogo },
+    { name: 'The Police', logo: policeLogo },
+    { name: 'Paralamas do Sucesso', logo: paralamasLogo },
+    { name: 'Rod Stewart', logo: rodStewartLogo },
+  ],
+  bandsMobile: [
+    { name: 'Legião Urbana', logo: legiaoLogo },
+    { name: 'Jota Quest', logo: jotaQuestLogo },
+    { name: 'Barão Vermelho', logo: baraoLogo },
+    { name: 'Bon Jovi', logo: bonJoviLogo },
+    { name: 'Capital Inicial', logo: capitalInicialLogo },
+    { name: 'Whitesnake', logo: whitesnakeLogo },
+    { name: 'LS Jack', logo: lsJackLogo },
+    { name: 'The Police', logo: policeLogo },
+    { name: 'Paralamas do Sucesso', logo: paralamasLogo },
+    { name: 'Rod Stewart', logo: rodStewartLogo },
+  ],
+};
 
 // Reaproveitada como camada de fundo desfocada no card do Drive (efeito glass).
 export const driveCardBg = baixistaAoVivo;

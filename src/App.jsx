@@ -2,7 +2,9 @@ import Grain from './components/Grain.jsx';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
-import Gallery from './components/Gallery.jsx';
+import Productions from './components/Productions.jsx';
+import MembersCarousel from './components/MembersCarousel.jsx';
+import Repertoire from './components/Repertoire.jsx';
 import Links from './components/Links.jsx';
 import Footer from './components/Footer.jsx';
 
@@ -13,7 +15,9 @@ export default function App() {
       <Header />
       <Hero />
       <About />
-      <Gallery />
+      <Productions />
+      <MembersCarousel />
+      <Repertoire />
       <Links />
       <Footer />
     </>

@@ -2,25 +2,18 @@ import styled from 'styled-components';
 import useInView from '../hooks/useInView.js';
 import fadeStyles from '../utils/fadeStyles.js';
 import Eyebrow from './Eyebrow.jsx';
-import VideoCard from './VideoCard.jsx';
 import PhotoCarousel from './PhotoCarousel.jsx';
 import { ArrowIcon, DriveIcon } from './Icons.jsx';
-import { videos, livePhotos, links, driveCardBg } from '../content/site.js';
+import { livePhotos, links, driveCardBg } from '../content/site.js';
 
-export default function Gallery() {
+export default function MembersCarousel() {
   const [ref, inView] = useInView();
 
   return (
-    <Section id="galeria">
+    <Section id="quem-somos">
       <Inner ref={ref} $inView={inView}>
-        <Eyebrow>Produções profissionais</Eyebrow>
-        <Title>Do palco pra tela!</Title>
-
-        <Grid>
-          {videos.map((video) => (
-            <VideoCard key={video.title} {...video} />
-          ))}
-        </Grid>
+        <Eyebrow>Quem somos?</Eyebrow>
+        <Title>Conheça quem faz o show acontecer.</Title>
 
         <PhotoCarousel photos={livePhotos} />
 
@@ -40,11 +33,11 @@ export default function Gallery() {
 }
 
 const Section = styled.section`
-  padding: 64px 24px 88px;
+  padding: 24px 24px 88px;
   background: var(--black);
 
   @media (min-width: 768px) {
-    padding: 0 24px 120px;
+    padding: 40px 24px 120px;
   }
 `;
 
@@ -60,17 +53,6 @@ const Title = styled.h2`
   font-size: clamp(1.6rem, 5vw, 2.3rem);
   color: var(--text-primary);
   margin-bottom: 32px;
-`;
-
-const Grid = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-  margin-bottom: 28px;
-
-  @media (min-width: 640px) {
-    grid-template-columns: 1fr 1fr;
-  }
 `;
 
 const DriveCard = styled.a`
