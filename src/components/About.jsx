@@ -21,7 +21,7 @@ export default function About() {
             <Title>Rock que atravessa décadas, sem pedir licença.</Title>
 
             <Body>
-              A Tempo Perdido é uma banda de rock de Lavras, MG, com um repertório que passeia
+              A Tempo Perdido é uma banda mineira de Lavras, com um repertório que passeia
               pelos grandes nomes do rock nacional e por flashbacks que marcaram o rock
               internacional. Shows pensados pra plateia cantar junto do primeiro ao último acorde.
             </Body>
