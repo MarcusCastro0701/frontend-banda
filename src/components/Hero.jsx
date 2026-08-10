@@ -5,6 +5,12 @@ import { ChevronDownIcon } from './Icons.jsx';
 import useParallax from '../hooks/useParallax.js';
 import { band, hero } from '../content/site.js';
 
+// Quanto a seta desce ALÉM do ponto onde a seção "Sobre" pararia normalmente
+// (o padrão de todo link #âncora do site, definido pelo scroll-margin-top
+// global em GlobalStyle.js). Aumenta esse número pra rolar mais, diminui (ou
+// zera) pra voltar ao comportamento padrão.
+const SCROLL_CUE_EXTRA = 90;
+
 // Recriação em SVG/CSS do logo (palheta + brilho dourado no wordmark) descrito
 // no briefing. Se um arquivo de logo definitivo existir, este lockup pode ser
 // trocado por uma <img> sem alterar o resto do Hero.
@@ -16,6 +22,17 @@ export default function Hero() {
     const raf = requestAnimationFrame(() => setReady(true));
     return () => cancelAnimationFrame(raf);
   }, []);
+
+  const handleScrollCueClick = (e) => {
+    const target = document.getElementById('sobre');
+    if (!target) return;
+    e.preventDefault();
+
+    const marginTop = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - marginTop + SCROLL_CUE_EXTRA;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
 
   return (
     <Section id="topo">
@@ -38,7 +55,12 @@ export default function Hero() {
         <Tagline $ready={ready}>Rock sem prazo de validade</Tagline>
       </Content>
 
-      <ScrollCue href="#sobre" $ready={ready} aria-label="Rolar para a próxima seção">
+      <ScrollCue
+        href="#sobre"
+        onClick={handleScrollCueClick}
+        $ready={ready}
+        aria-label="Rolar para a próxima seção"
+      >
         <ChevronDownIcon />
       </ScrollCue>
     </Section>
@@ -126,6 +148,14 @@ const Content = styled.div`
   align-items: center;
   text-align: center;
   padding: 0 24px;
+  /* No mobile o retrato de fundo é mais fechado — o nome+tagline centralizados
+     acabam cobrindo o rosto de dois integrantes. Desce um pouco do centro
+     só aqui, o suficiente pra sair de cima dos rostos. */
+  transform: translateY(130px);
+
+  @media (min-width: 768px) {
+    transform: none;
+  }
 `;
 
 const Mark = styled.div`
