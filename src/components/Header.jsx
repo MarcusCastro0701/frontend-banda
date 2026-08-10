@@ -105,11 +105,13 @@ export default function Header() {
             </Trigger>
 
             <Menu $open={open}>
-              {MENU_ITEMS.map(({ label, href }) => (
-                <MenuLink key={href} href={href} onClick={handleMenuLinkClick}>
-                  {label}
-                </MenuLink>
-              ))}
+              <Panel $open={open}>
+                {MENU_ITEMS.map(({ label, href }) => (
+                  <MenuLink key={href} href={href} onClick={handleMenuLinkClick}>
+                    {label}
+                  </MenuLink>
+                ))}
+              </Panel>
             </Menu>
           </Dropdown>
         </Nav>
@@ -217,10 +219,20 @@ const StyledChevron = styled(ChevronDownIcon)`
   transform: rotate(${({ $open }) => ($open ? '180deg' : '0deg')});
 `;
 
+// Sem gap real entre o Trigger e o Menu — o respiro visual (16px) vira
+// padding-top aqui dentro, então continua fazendo parte da área "hoverável"
+// do Dropdown. Sem isso, mover o mouse na diagonal do botão até o painel
+// passa por uma faixa que não é nem Trigger nem Menu, dispara mouseleave no
+// meio do caminho e o dropdown some antes da pessoa chegar nele.
 const Menu = styled.div`
   position: absolute;
-  top: calc(100% + 16px);
+  top: 100%;
   right: 0;
+  padding-top: 16px;
+  pointer-events: ${({ $open }) => ($open ? 'auto' : 'none')};
+`;
+
+const Panel = styled.div`
   min-width: 208px;
   padding: 8px;
   background: rgba(0, 0, 0, 0.85);
@@ -230,7 +242,6 @@ const Menu = styled.div`
   clip-path: ${cornerCut};
   opacity: ${({ $open }) => ($open ? 1 : 0)};
   visibility: ${({ $open }) => ($open ? 'visible' : 'hidden')};
-  pointer-events: ${({ $open }) => ($open ? 'auto' : 'none')};
   transform: translateY(${({ $open }) => ($open ? '0' : '-6px')});
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
 
