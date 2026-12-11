@@ -3,6 +3,7 @@ import logo from '../assets/images/logo.png';
 import heroDesktop from '../assets/images/banda_grupo_estudio_desktop_1.jpg';
 import heroMobile from '../assets/images/banda_grupo_estudio_mobile.jpg';
 import aboutPhoto from '../assets/images/banda_grupo_estudio_desktop_2.jpg';
+import nameStoryPhoto from '../assets/images/fernando-sessao-nome-banda.jpg';
 
 import vocalistaPortrait from '../assets/images/vocalista_retrato_estudio.jpg';
 import guitarrista1Portrait from '../assets/images/guitarrista1_retrato_estudio.jpg';
@@ -48,9 +49,49 @@ export const hero = {
   bgMobile: heroMobile,
 };
 
+// Seção "Sobre" — a apresentação da banda como produto pra quem contrata.
+// Só fatos reais: nada de número inflado.
 export const about = {
+  eyebrow: 'Sobre',
+  title: "Clássicos do Rock N' Roll sem prazo de validade",
+  paragraphs: [
+    'A Tempo Perdido nasceu em Lavras, em 2024, e desde então vem trazendo o melhor do rock nacional e dos clássicos internacionais que todo mundo canta junto no refrão.',
+  ],
+  facts: [
+    { value: '2024', label: 'Ano de fundação' },
+    { value: '2h30', label: 'De show' },
+    { value: '5', label: 'Músicos no palco' },
+    { value: 'Lavras', label: 'E região' },
+  ],
+  highlights: [
+    {
+      title: 'Adaptamos o repertório ao seu evento',
+      text: 'Bar, festa particular ou praça lotada pedem setlists diferentes. A gente monta o show de acordo com o público e o clima de cada evento.',
+    },
+    {
+      title: 'Levamos estrutura de som própria',
+      text: 'Em bares e eventos particulares, levamos PA, mesa e todo o equipamento. Em palcos maiores, chegamos com nosso backline e nos adaptamos à estrutura do evento.',
+    },
+  ],
+  eventTypes: ['Bares', 'Pubs', 'Restaurantes', 'Festas particulares', 'Eventos'],
   photo: aboutPhoto,
   photoAlt: 'Banda Tempo Perdido reunida em estúdio',
+};
+
+// Seção "Sobre o nome" — responde a pergunta que quase todo contratante faz
+// ao ver o nome da banda. A citação foi aprovada pelo Fernando palavra por
+// palavra: qualquer mudança nela passa por ele antes.
+export const nameStory = {
+  eyebrow: 'Sobre o nome',
+  title: '“Vocês são cover da Legião?”',
+  intro:
+    'A gente ouve essa pergunta em quase todo show, e entende: com esse nome, era de se esperar. Mas não, não somos. Quem explica é o Fernando, que começou essa história:',
+  quote:
+    'Legião Urbana é, sem dúvida, minha maior inspiração. Conheço os discos de cabo a rabo e canto essas músicas desde novo. ‘Tempo Perdido’ foi a que mais me marcou ao longo dos anos e... acabou dando nome à banda, que pra mim é a realização de um sonho. Legião está sempre presente no repertório, desde o começo. Mas a gente foi abrindo o leque: rock nacional, flashbacks internacionais, sempre com a nossa cara no palco.',
+  author: 'Fernando Cestavo',
+  authorRole: 'Vocal e fundador',
+  photo: nameStoryPhoto,
+  photoAlt: 'Fernando Cestavo, vocalista e fundador da Tempo Perdido, cantando ao vivo de olhos fechados',
 };
 
 export const lineup = [

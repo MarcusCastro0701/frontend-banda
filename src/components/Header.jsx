@@ -7,6 +7,7 @@ import { ChevronDownIcon } from './Icons.jsx';
 const MENU_ITEMS = [
   { label: 'Início', href: '#topo' },
   { label: 'Sobre', href: '#sobre' },
+  { label: 'Sobre o nome', href: '#sobre-o-nome' },
   { label: 'Produções profissionais', href: '#producoes' },
   { label: 'Quem somos', href: '#quem-somos' },
   { label: 'Repertório', href: '#repertorio' },

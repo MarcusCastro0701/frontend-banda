@@ -16,16 +16,26 @@ const Row = styled.p`
   gap: 8px;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: 1rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+
+  @media (min-width: 768px) {
+    font-size: 1.15rem;
+    gap: 10px;
+  }
 `;
 
 const StyledPick = styled(Pick)`
-  width: 12px;
-  height: 12px;
+  width: 15px;
+  height: 15px;
   color: var(--accent);
   flex-shrink: 0;
+
+  @media (min-width: 768px) {
+    width: 17px;
+    height: 17px;
+  }
 `;

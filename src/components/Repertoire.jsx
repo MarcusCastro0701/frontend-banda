@@ -30,13 +30,15 @@ export default function Repertoire() {
   );
 }
 
+// Padding de cima zerado: o respiro já vem do padding de baixo do "Quem somos"
+// logo acima. Com os dois somando, o vão ficava o dobro do resto do site.
 const Section = styled.section`
-  padding: 88px 0;
+  padding: 0 0 88px;
   background: var(--black);
   overflow: hidden;
 
   @media (min-width: 768px) {
-    padding: 120px 0;
+    padding: 0 0 120px;
   }
 `;
 
